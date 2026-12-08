@@ -4913,7 +4913,7 @@ Updated with AFR/TSA Rev-D comments and new keywords.</dc:description><meta:init
      </table:table-row>
     </table:table>
     <text:h text:style-name="P96" text:outline-level="4" text:is-list-header="true"><text:bookmark-start text:name="__RefHeading___Toc716525_39646742441"/>Description<text:bookmark-end text:name="__RefHeading___Toc716525_39646742441"/></text:h>
-    <text:p text:style-name="_40_TextBody">The <text:a xlink:href="#__RefHeading___Toc97651_32617439171">COMPTRAJ</text:a> keyword defines how a well that has been declared as a grid-independent well, using the <text:a xlink:href="#__RefHeading___Toc268463_13666227011">WELTRAJ</text:a> keyword in the <text:a xlink:href="#__RefHeading___Toc43945_784232322">SCHEDULE</text:a> section, is connected to the reservoir model by defining or modifying existing well perforation depths. The keyword can only be used for wells defined by the <text:a xlink:href="#__RefHeading___Toc268463_13666227011">WELTRAJ</text:a> keyword, and <text:a xlink:href="#__RefHeading___Toc268463_13666227011">WELTRAJ</text:a> defined wells must use the <text:a xlink:href="#__RefHeading___Toc97651_32617439171">COMPTRAJ</text:a> keyword to define the connections to the grid, that is one cannot use <text:a xlink:href="#__RefHeading___Toc97651_3261743917">COMPDAT</text:a> for these type of wells.</text:p>
+    <text:p text:style-name="_40_TextBody">The <text:a xlink:href="#__RefHeading___Toc97651_32617439171">COMPTRAJ</text:a> keyword defines perforation intervals along branches defined by <text:a xlink:href="#__RefHeading___Toc268463_13666227011">WELTRAJ</text:a>. Each record selects a branch and specifies the top and bottom measured depths of one interval. Both depths must lie within the selected branch&apos;s trajectory. Multiple intervals may be defined for a well; intervals on the same branch must not overlap. A later <text:a xlink:href="#__RefHeading___Toc97651_32617439171">COMPTRAJ</text:a> keyword may re-specify an earlier interval only with the same branch and bounds; all other intervals must not overlap. A grid-independent well must use <text:a xlink:href="#__RefHeading___Toc97651_32617439171">COMPTRAJ</text:a>, not <text:a xlink:href="#__RefHeading___Toc97651_3261743917">COMPDAT</text:a>, to define its connections.</text:p>
     <table:table table:name="Table2268" table:style-name="Table2268">
      <table:table-column table:style-name="Table2268.A"/>
      <table:table-header-rows>
@@ -4990,9 +4990,7 @@ Updated with AFR/TSA Rev-D comments and new keywords.</dc:description><meta:init
        <text:p text:style-name="P107"/>
       </table:table-cell>
       <table:table-cell table:style-name="Table2266.C2" table:number-columns-spanned="3" office:value-type="string">
-       <text:p text:style-name="P107">A positive integer greater than or equal to one and less than or equal to MXBRAN on <text:a xlink:href="#__RefHeading___Toc104259_3115110868">WSEGDIMS</text:a> keyword in the <text:a xlink:href="#__RefHeading___Toc55591_1778172979">RUNSPEC</text:a> section that defines the branch number of a segment.</text:p>
-       <text:p text:style-name="P107">All segments on the main stem must have IBRANCH set to one and lateral branches should have values between two and MXSEGS on the <text:s/><text:a xlink:href="#__RefHeading___Toc104259_3115110868">WSEGDIMS</text:a> keyword in the <text:a xlink:href="#__RefHeading___Toc55591_1778172979">RUNSPEC</text:a> section.</text:p>
-       <text:p text:style-name="P107">Only the default value of one is currently supported, that is only the main branch of a multi-segment well is supported, <text:s/>or a single trajectory for a conventional well.</text:p>
+       <text:p text:style-name="P107">A positive integer selecting the trajectory branch to perforate. Branch 1 is the main branch. The selected branch must already be defined by <text:a xlink:href="#__RefHeading___Toc268463_13666227011">WELTRAJ</text:a>.</text:p>
       </table:table-cell>
       <table:covered-table-cell/>
       <table:covered-table-cell/>
@@ -5009,7 +5007,7 @@ Updated with AFR/TSA Rev-D comments and new keywords.</dc:description><meta:init
        <text:p text:style-name="P107">TOP</text:p>
       </table:table-cell>
       <table:table-cell table:style-name="Table2266.C2" table:number-columns-spanned="3" office:value-type="string">
-       <text:p text:style-name="P107">A real positive value that defines the depth of the top of the perforation interval, and should be less than the value entered for the BOT parameter (the bottom perforation depth).</text:p>
+       <text:p text:style-name="P107">Measured depth at the top of the perforation interval on the selected branch. It must not exceed BOT, and both depths must lie within the branch&apos;s trajectory.</text:p>
       </table:table-cell>
       <table:covered-table-cell/>
       <table:covered-table-cell/>
@@ -5040,7 +5038,7 @@ Updated with AFR/TSA Rev-D comments and new keywords.</dc:description><meta:init
        <text:p text:style-name="P107">BOT</text:p>
       </table:table-cell>
       <table:table-cell table:style-name="Table2266.C2" table:number-columns-spanned="3" office:value-type="string">
-       <text:p text:style-name="P107">A real positive value that defines the depth of the base of the perforation interval, and should be greater than the value entered for the TOP parameter (the top perforation interval).</text:p>
+       <text:p text:style-name="P107">Measured depth at the bottom of the perforation interval on the selected branch. It must not be less than TOP, and both depths must lie within the branch&apos;s trajectory.</text:p>
       </table:table-cell>
       <table:covered-table-cell/>
       <table:covered-table-cell/>
@@ -5070,16 +5068,7 @@ Updated with AFR/TSA Rev-D comments and new keywords.</dc:description><meta:init
        <text:p text:style-name="P107">REF</text:p>
       </table:table-cell>
       <table:table-cell table:style-name="Table2266.C2" table:number-columns-spanned="3" office:value-type="string">
-       <text:p text:style-name="P107">REF is a defined character string that defines the reference depth type for TOP and BOT, and should be set to either:</text:p>
-       <text:list text:style-name="_40_NumberedListTable">
-        <text:list-item text:start-value="1">
-         <text:p text:style-name="P134">MD for the depths referencing Measured Depth, or</text:p>
-        </text:list-item>
-        <text:list-item>
-         <text:p text:style-name="P134">TVD for depths referencing True Vertical Depth.</text:p>
-        </text:list-item>
-       </text:list>
-       <text:p text:style-name="P107">Only measured depth is currently supported, that is MD.</text:p>
+       <text:p text:style-name="P107">OPM Flow only supports measured depths, MD, which is the default. For any other value, OPM Flow issues a warning and interprets TOP and BOT as measured depths.</text:p>
       </table:table-cell>
       <table:covered-table-cell/>
       <table:covered-table-cell/>
@@ -5095,8 +5084,7 @@ Updated with AFR/TSA Rev-D comments and new keywords.</dc:description><meta:init
        <text:p text:style-name="P107">ICOMP</text:p>
       </table:table-cell>
       <table:table-cell table:style-name="Table2266.C2" table:number-columns-spanned="3" office:value-type="string">
-       <text:p text:style-name="P107">An integer greater than or equal to one and less than or equal to MXCONS as defined on the <text:a xlink:href="#__RefHeading___Toc82886_327352552">WELLDIMS</text:a> keyword in the <text:a xlink:href="#__RefHeading___Toc55591_1778172979">RUNSPEC</text:a> section, that defines the completion number of the currently defined perforation interval (connection interval).</text:p>
-       <text:p text:style-name="P107">If defaulted with 1*, then ICOMP is set equal to one.</text:p>
+       <text:p text:style-name="P107">Completion number for the interval. OPM Flow does not support this item: it issues a warning when ICOMP is given, and assigns each connection its own completion number.</text:p>
       </table:table-cell>
       <table:covered-table-cell/>
       <table:covered-table-cell/>
@@ -5139,14 +5127,14 @@ Updated with AFR/TSA Rev-D comments and new keywords.</dc:description><meta:init
        <text:p text:style-name="P107"><text:a xlink:href="#__RefHeading___Toc71136_2752266063">SATNUM</text:a></text:p>
       </table:table-cell>
       <table:table-cell table:style-name="Table2266.C2" table:number-columns-spanned="3" office:value-type="string">
-       <text:p text:style-name="P107">An integer greater than or equal to zero and less than NTSFUN as declared on the <text:a xlink:href="#__RefHeading___Toc89327_327352552">TABDIMS</text:a> keyword in the <text:a xlink:href="#__RefHeading___Toc55591_1778172979">RUNSPEC</text:a>, that defines the saturation table number to be used for flow between the reservoir grid block and the well connections.</text:p>
+       <text:p text:style-name="P107">An integer greater than or equal to zero and less than or equal to NTSFUN as declared on the <text:a xlink:href="#__RefHeading___Toc89327_327352552">TABDIMS</text:a> keyword in the <text:a xlink:href="#__RefHeading___Toc55591_1778172979">RUNSPEC</text:a> section, that defines the saturation table number to be used for flow between the reservoir grid block and the well connections.</text:p>
        <text:p text:style-name="P107">If <text:a xlink:href="#__RefHeading___Toc71136_2752266063">SATNUM</text:a> is set to zero or defaulted with 1* then:</text:p>
        <text:list text:continue-numbering="true" text:style-name="_40_NumberedListTable">
         <text:list-item text:start-value="1">
          <text:p text:style-name="P134">The saturation table allocated to the grid block that the connections are located within are used.</text:p>
         </text:list-item>
         <text:list-item>
-         <text:p text:style-name="P134">If the hysteresis option has been activated via the HYSTER variable on the <text:a xlink:href="#__RefHeading___Toc37029_327352552">SATOPTS</text:a> keyword in the <text:a xlink:href="#__RefHeading___Toc55591_1778172979">RUNSPEC</text:a> section, <text:s text:c="2"/>then both the imbibition and drainage saturation tables allocated to the grid block that the connections are located within are used. The imbibition table allocation can be changed by the <text:a xlink:href="#__RefHeading___Toc97653_3261743917">COMPIMB</text:a> keyword in the <text:a xlink:href="#__RefHeading___Toc55591_1778172979">RUNSPEC</text:a> section, provided it is entered after the <text:a xlink:href="#__RefHeading___Toc97651_32617439171">COMPTRAJ</text:a> keyword.</text:p>
+         <text:p text:style-name="P134">If the hysteresis option has been activated via the HYSTER variable on the <text:a xlink:href="#__RefHeading___Toc37029_327352552">SATOPTS</text:a> keyword in the <text:a xlink:href="#__RefHeading___Toc55591_1778172979">RUNSPEC</text:a> section, <text:s text:c="2"/>then both the imbibition and drainage saturation tables allocated to the grid block that the connections are located within are used. The imbibition table allocation can be changed by the <text:a xlink:href="#__RefHeading___Toc97653_3261743917">COMPIMB</text:a> keyword in the <text:a xlink:href="#__RefHeading___Toc43945_784232322">SCHEDULE</text:a> section, provided it is entered after the <text:a xlink:href="#__RefHeading___Toc97651_32617439171">COMPTRAJ</text:a> keyword.</text:p>
         </text:list-item>
        </text:list>
       </table:table-cell>
@@ -5166,7 +5154,7 @@ Updated with AFR/TSA Rev-D comments and new keywords.</dc:description><meta:init
       </table:table-cell>
       <table:table-cell table:style-name="Table2266.C2" table:number-columns-spanned="3" office:value-type="string">
        <text:p text:style-name="P107">A real value greater than or equal to zero that defines the transmissibility connection factor between the well bore and the reservoir grid block.</text:p>
-       <text:p text:style-name="P107">If set to zero or defaulted with 1* then items (10) through (13) are used to calculate CONFACT.</text:p>
+       <text:p text:style-name="P107">If set to zero or defaulted with 1* then items (10) through (12) are used to calculate CONFACT. If CONFACT is entered, KH (item 11) must be entered as well.</text:p>
       </table:table-cell>
       <table:covered-table-cell/>
       <table:covered-table-cell/>
@@ -5200,12 +5188,12 @@ Updated with AFR/TSA Rev-D comments and new keywords.</dc:description><meta:init
       </table:table-cell>
       <table:table-cell table:style-name="Table2266.C2" table:number-columns-spanned="3" office:value-type="string">
        <text:p text:style-name="P107">A real positive value that defines the well bore diameter of the connections for the well. </text:p>
-       <text:p text:style-name="P107">DW is used in calculating a well’s productivity or injectivity index; however the value will be ignored in calculating the connections CONFACT value if CONFAC has been directly entered.</text:p>
+       <text:p text:style-name="P107">DW is used in calculating a well’s productivity or injectivity index; however the value will be ignored in calculating the connections CONFACT value if CONFACT has been directly entered.</text:p>
       </table:table-cell>
       <table:covered-table-cell/>
       <table:covered-table-cell/>
       <table:table-cell table:style-name="Table2266.F5" table:number-rows-spanned="2" office:value-type="string">
-       <text:p text:style-name="P136">None</text:p>
+       <text:p text:style-name="P136">Defined</text:p>
       </table:table-cell>
      </table:table-row>
      <table:table-row table:style-name="Table2266.2">
@@ -5213,12 +5201,15 @@ Updated with AFR/TSA Rev-D comments and new keywords.</dc:description><meta:init
       <table:covered-table-cell table:style-name="Table2266.C2"/>
       <table:table-cell table:style-name="Table2266.C2" office:value-type="string">
        <text:p text:style-name="P137">feet</text:p>
+       <text:p text:style-name="P137">1.0</text:p>
       </table:table-cell>
       <table:table-cell table:style-name="Table2266.C2" office:value-type="string">
        <text:p text:style-name="P137">m</text:p>
+       <text:p text:style-name="P137">0.3048</text:p>
       </table:table-cell>
       <table:table-cell table:style-name="Table2266.E2" office:value-type="string">
        <text:p text:style-name="P137">cm</text:p>
+       <text:p text:style-name="P137">30.48</text:p>
       </table:table-cell>
       <table:covered-table-cell table:style-name="Table2266.F5"/>
      </table:table-row>
@@ -5231,7 +5222,7 @@ Updated with AFR/TSA Rev-D comments and new keywords.</dc:description><meta:init
       </table:table-cell>
       <table:table-cell table:style-name="Table2266.C2" table:number-columns-spanned="3" office:value-type="string">
        <text:p text:style-name="P107">A real value that defines the effective KH (permeability x length) for the connections within the perforation interval.</text:p>
-       <text:p text:style-name="P107">If less than or equal to zero, or defaulted by 1*, then KH is calculated from the connected grid blocks. KH is ignored if CONFACT has been directly entered.</text:p>
+       <text:p text:style-name="P107">If less than or equal to zero, or defaulted by 1*, then KH is calculated from the connected grid blocks. KH and CONFACT must either both be entered or both be defaulted; entering only one of them is an error. If both are entered, both values are used for each connection of the interval.</text:p>
        <text:p text:style-name="P107"/>
       </table:table-cell>
       <table:covered-table-cell/>
@@ -5293,15 +5284,13 @@ Updated with AFR/TSA Rev-D comments and new keywords.</dc:description><meta:init
        <text:p text:style-name="P107">DFACT</text:p>
       </table:table-cell>
       <table:table-cell table:style-name="Table2266.C2" table:number-columns-spanned="3" office:value-type="string">
-       <text:p text:style-name="P107">A real value that defines the non-Darcy D factor coefficient for gas wells.</text:p>
-       <text:p text:style-name="P107">This value should be defaulted with 1* and the non-Darcy D factor coefficient for gas wells defined via the <text:a xlink:href="#__RefHeading___Toc442057_2026549522">WDFAC</text:a> keyword in the <text:a xlink:href="#__RefHeading___Toc43945_784232322">SCHEDULE</text:a> section. </text:p>
-       <text:p text:style-name="P107">Currently this option is not supported by OPM Flow.</text:p>
+       <text:p text:style-name="P107">Non-Darcy D-factor coefficient for gas flow. OPM Flow uses this value: positive values are well-level and negative values are connection-level. If multiple intervals contribute to one connection, their D-factor values are combined; contributions with opposite signs cannot be combined.</text:p>
       </table:table-cell>
       <table:covered-table-cell/>
       <table:covered-table-cell/>
       <table:table-cell table:style-name="Table2266.F5" table:number-rows-spanned="2" office:value-type="string">
        <text:p text:style-name="P136"/>
-       <text:p text:style-name="P136">1*</text:p>
+       <text:p text:style-name="P136">0.0</text:p>
       </table:table-cell>
      </table:table-row>
      <table:table-row table:style-name="Table2266.2">
@@ -5314,7 +5303,7 @@ Updated with AFR/TSA Rev-D comments and new keywords.</dc:description><meta:init
        <text:p text:style-name="P136">day/m<text:span text:style-name="T40">3</text:span></text:p>
       </table:table-cell>
       <table:table-cell table:style-name="Table2266.E2" office:value-type="string">
-       <text:p text:style-name="P136">hour/sc</text:p>
+       <text:p text:style-name="P136">hour/scc</text:p>
       </table:table-cell>
       <table:covered-table-cell table:style-name="Table2266.F5"/>
      </table:table-row>
@@ -5342,8 +5331,8 @@ Updated with AFR/TSA Rev-D comments and new keywords.</dc:description><meta:init
     </table:table>
     <text:p text:style-name="P100">Table <text:sequence text:ref-name="refTable0" text:name="Table" text:formula="ooow:Table+1" style:num-format="1">12.18</text:sequence>: COMPTRAJ Keyword Description</text:p>
     <text:p text:style-name="Text_20_body"/>
-    <text:p text:style-name="_40_TextBody">OPM Flow currently provides partial support for grid-independent multi-segment wells. If a grid-independent well is defined as a multi-segment well using the <text:a xlink:href="#__RefHeading___Toc97661_3261743917">WELSEGS</text:a> keyword without defining the segment structure (i.e. only the first record is defined and the keyword is terminated by a slash), information provided by the <text:a xlink:href="#__RefHeading___Toc268463_13666227011">WELTRAJ</text:a> and <text:a xlink:href="#__RefHeading___Toc97651_32617439171">COMPTRAJ</text:a> keywords is used to generate the well segments (i.e. the missing <text:a xlink:href="#__RefHeading___Toc97661_3261743917">WELSEGS</text:a> records, and the <text:a xlink:href="#__RefHeading___Toc316604_3519154785">COMPSEGS</text:a> information). However, if the <text:a xlink:href="#__RefHeading___Toc97661_3261743917">WELSEGS</text:a> keyword defines the segment structure for a grid-independent well (i.e two or more records are defined) then an error will be reported.</text:p>
-    <text:p text:style-name="_40_TextBody">The internally generated multi-segment well&apos;s segment structure currently consists of one segment for each cell along the well trajectory as defined by the <text:a xlink:href="#__RefHeading___Toc268463_13666227011">WELTRAJ</text:a> keyword. The tubing internal diameter is currently set equal to the wellbore diameter specified on the <text:a xlink:href="#__RefHeading___Toc97651_3261743917">COMPDAT</text:a> keyword and the tubing roughness is set to zero. Future developments are expected to support reading additional <text:a xlink:href="#__RefHeading___Toc97661_3261743917">WELSEGS</text:a> records to give more control over the segment structure and tubing properties. The well connections defined by the <text:a xlink:href="#__RefHeading___Toc97651_32617439171">COMPTRAJ</text:a> keyword are currently allocated to the nearest well segment.</text:p>
+    <text:p text:style-name="_40_TextBody">For a grid-independent multi-segment well, use <text:a xlink:href="#__RefHeading___Toc268463_1366622701">WELSPECS</text:a>, <text:a xlink:href="#__RefHeading___Toc268463_13666227011">WELTRAJ</text:a>, <text:a xlink:href="#__RefHeading___Toc97661_3261743917">WELSEGS</text:a> and <text:a xlink:href="#__RefHeading___Toc97651_32617439171">COMPTRAJ</text:a> in that order for the well. <text:a xlink:href="#__RefHeading___Toc97661_3261743917">WELSEGS</text:a> must explicitly define more than the top segment, and every branch perforated by <text:a xlink:href="#__RefHeading___Toc97651_32617439171">COMPTRAJ</text:a> must have <text:a xlink:href="#__RefHeading___Toc97661_3261743917">WELSEGS</text:a> segments. <text:a xlink:href="#__RefHeading___Toc97651_32617439171">COMPTRAJ</text:a> creates reservoir connections and attaches them to this structure; it does not generate segments. <text:a xlink:href="#__RefHeading___Toc316604_3519154785">COMPSEGS</text:a> must not be used for the well. See <text:a xlink:href="#__RefHeading___Toc97661_3261743917">WELSEGS</text:a> for migration guidance for decks that previously relied on automatic segment generation.</text:p>
+    <text:p text:style-name="_40_TextBody">A crossing is a continuous part of one <text:a xlink:href="#__RefHeading___Toc97651_32617439171">COMPTRAJ</text:a> perforation interval inside one cell; two intervals that meet inside a cell therefore give two crossings of that cell. A crossing attaches to the segment node on the same branch nearest in measured depth to the midpoint of the crossing&apos;s measured-depth interval, following the <text:a xlink:href="#__RefHeading___Toc316604_3519154785">COMPSEGS</text:a> rules. This is not a nearest-node search in X/Y/Z space. A cell crossed by several branches, or several times by one branch, still has one connection and one segment attachment. The preferred crossing is on the lowest-numbered branch and, on that branch, has the lowest entry measured depth, independently of <text:a xlink:href="#__RefHeading___Toc97651_32617439171">COMPTRAJ</text:a> record order. An existing attachment, including its connection depth and ordering, is retained while it remains preferred.</text:p>
     <text:p text:style-name="_40_TextBody">Using the <text:a xlink:href="#__RefHeading___Toc268463_13666227011">WELTRAJ</text:a> and <text:a xlink:href="#__RefHeading___Toc97651_32617439171">COMPTRAJ</text:a> keywords to define wells and how they are connected to grid, offers several advantages compared to the conventional approach based on the (I, J, K) co-ordinates of the grid. The approach allows for the wells to be independent of the grid, which is particularly useful when running ensemble cases, as the well connections are no longer required to be re-calculated for each ensemble case. In addition, quality control of the model is improved by using consistent perforation data in both the static and dynamic models.</text:p>
     <table:table table:name="Table2267" table:style-name="Table2267">
      <table:table-column table:style-name="Table2267.A"/>
@@ -5353,7 +5342,7 @@ Updated with AFR/TSA Rev-D comments and new keywords.</dc:description><meta:init
        <table:table-cell table:style-name="Table2267.A1" office:value-type="string">
         <text:p text:style-name="P128">Note</text:p>
         <text:p text:style-name="P101">The term well connection is used to describe individual connections from the wellbore to the reservoir grid, as opposed to well completions. A well completion is used to describe a set of connections, for example, a well may consist of several completions with each completion consisting of multiple connections. </text:p>
-        <text:p text:style-name="P101">For wells defined using the <text:a xlink:href="#__RefHeading___Toc268463_13666227011">WELTRAJ</text:a> and <text:a xlink:href="#__RefHeading___Toc97651_32617439171">COMPTRAJ</text:a> keywords, the <text:a xlink:href="#__RefHeading___Toc268463_13666227011">WELTRAJ</text:a> keyword defines the trajectory of the well within the model, and the <text:a xlink:href="#__RefHeading___Toc97651_32617439171">COMPTRAJ</text:a> defines the perforation intervals in the well. <text:s/>A perforation interval will automatically generate various well connections to the grid, and in addition multiple perforation intervals may be grouped into a completion.</text:p>
+        <text:p text:style-name="P101">For wells defined using <text:a xlink:href="#__RefHeading___Toc268463_13666227011">WELTRAJ</text:a> and <text:a xlink:href="#__RefHeading___Toc97651_32617439171">COMPTRAJ</text:a>, <text:a xlink:href="#__RefHeading___Toc268463_13666227011">WELTRAJ</text:a> defines the trajectory and each <text:a xlink:href="#__RefHeading___Toc97651_32617439171">COMPTRAJ</text:a> record defines a perforation interval. An interval generates connections in the grid cells it crosses. When several intervals cross the same cell, OPM Flow combines their contributions into one connection. That connection has a single STATUS and <text:a xlink:href="#__RefHeading___Toc71136_2752266063">SATNUM</text:a>, taken from the interval specified last; OPM Flow issues a warning when this changes the STATUS or <text:a xlink:href="#__RefHeading___Toc71136_2752266063">SATNUM</text:a> of the connection. ICOMP is currently ignored by OPM Flow.</text:p>
        </table:table-cell>
       </table:table-row>
      </table:table-header-rows>
@@ -5410,7 +5399,7 @@ Updated with AFR/TSA Rev-D comments and new keywords.</dc:description><meta:init
     <text:p text:style-name="P103">OP02 <text:s text:c="4"/>1* <text:s text:c="3"/>11528 <text:s/>11538 <text:s/>TVD <text:s text:c="2"/>1* <text:s text:c="2"/>SHUT <text:s/>1* <text:s/>1* <text:s text:c="3"/>0.708 <text:s/>1* <text:s text:c="3"/>0.0 <text:s text:c="2"/>1* <text:s/>/</text:p>
     <text:p text:style-name="P103">/</text:p>
     <text:p text:style-name="P103"><text:s text:c="155"/></text:p>
-    <text:p text:style-name="P106">Well OP01 has eight perforation intervals, with the intervals one to three grouped into one completion, perforation intervals four to five grouped into completion number two, and finally the bottom three perforations are grouped into completion number three. In contrast, OP02 has six perforated intervals with their completion interval defaulted to one.</text:p>
+    <text:p text:style-name="P106">OP01 has seven perforation intervals and OP02 has six. OPM Flow currently ignores the ICOMP item in <text:a xlink:href="#__RefHeading___Toc97651_32617439171">COMPTRAJ</text:a>, so the values shown do not group the resulting connections into completion numbers. OPM Flow warns about these values, and about the TVD depth reference of OP02, whose perforation intervals it interprets as measured depths.</text:p>
     <text:p text:style-name="P106"/>
     <text:p text:style-name="P106"/>
     <text:p text:style-name="P106"/>

@@ -3120,6 +3120,34 @@ Updated with AFR/TSA Rev-D comments and new keywords.</dc:description><meta:init
   <style:style style:name="P18612" style:family="paragraph" style:parent-style-name="Heading_20_4">
    <style:text-properties fo:language="en" fo:country="US" officeooo:paragraph-rsid="081a3dcc"/>
   </style:style>
+  <style:style style:name="P19700" style:family="paragraph" style:parent-style-name="_40_TextNote">
+   <loext:graphic-properties draw:fill="none"/>
+   <style:paragraph-properties fo:text-align="center" style:justify-single-word="false" fo:background-color="transparent"/>
+   <style:text-properties fo:color="#000000" loext:opacity="100%" fo:language="en" fo:country="US" style:text-underline-style="solid" style:text-underline-width="auto" style:text-underline-color="font-color" fo:font-weight="bold" style:font-weight-asian="bold" style:font-weight-complex="bold"/>
+  </style:style>
+  <style:style style:name="P19701" style:family="paragraph" style:parent-style-name="_40_TextNote">
+   <loext:graphic-properties draw:fill="none"/>
+   <style:paragraph-properties fo:background-color="transparent"/>
+   <style:text-properties fo:color="#000000" loext:opacity="100%" fo:language="en" fo:country="US"/>
+  </style:style>
+  <style:style style:name="Table9101" style:family="table">
+   <style:table-properties style:width="15.584cm" table:align="right" fo:background-color="transparent" style:shadow="#000000 0.178cm 0.178cm" style:may-break-between-rows="false">
+    <style:background-image/>
+   </style:table-properties>
+  </style:style>
+  <style:style style:name="Table9101.A" style:family="table-column">
+   <style:table-column-properties style:column-width="15.584cm"/>
+  </style:style>
+  <style:style style:name="Table9101.1" style:family="table-row">
+   <style:table-row-properties fo:background-color="transparent">
+    <style:background-image/>
+   </style:table-row-properties>
+  </style:style>
+  <style:style style:name="Table9101.A1" style:family="table-cell">
+   <style:table-cell-properties fo:background-color="#ff950e" fo:padding="0.097cm" fo:border="0.05pt solid #000000">
+    <style:background-image/>
+   </style:table-cell-properties>
+  </style:style>
   <style:style style:name="P18776" style:family="paragraph" style:parent-style-name="Standard" style:master-page-name="First_20_Page">
    <style:paragraph-properties style:page-number="auto"/>
   </style:style>
@@ -5519,7 +5547,27 @@ Updated with AFR/TSA Rev-D comments and new keywords.</dc:description><meta:init
     <text:p text:style-name="_40_TextBody"/>
     <text:p text:style-name="P11523">The maximum number of wells should be defined via the <text:a xlink:href="#__RefHeading___Toc82886_327352552">WELLDIMS</text:a> keyword and the maximum number of multi-segment wells should be declared on the <text:a xlink:href="#__RefHeading___Toc104259_3115110868">WSEGDIMS</text:a> keyword, both keywords are in the <text:a xlink:href="#__RefHeading___Toc55591_1778172979">RUNSPEC</text:a> section.</text:p>
     <text:p text:style-name="P11537">See also the <text:a xlink:href="#__RefHeading___Toc268463_1366622701">WELSPECS</text:a> keyword to define wells, the <text:a xlink:href="#__RefHeading___Toc97651_3261743917">COMPDAT</text:a> keyword to define the well completions for both ordinary wells and multi-segment wells, and the <text:a xlink:href="#__RefHeading___Toc316604_3519154785">COMPSEGS</text:a> keyword to define multi-segment well <text:s/>segment completions. All the aforementioned keywords are described in the <text:a xlink:href="#__RefHeading___Toc43945_784232322">SCHEDULE</text:a> section. </text:p>
-    <text:h text:style-name="P18612" text:outline-level="4"><text:bookmark-start text:name="__RefHeading___Toc363737_1621328773"/><text:soft-page-break/>Example<text:bookmark-end text:name="__RefHeading___Toc363737_1621328773"/></text:h>
+    <text:h text:style-name="P18345" text:outline-level="4" text:is-list-header="true">Grid-Independent Multi-Segment Wells</text:h>
+    <text:p text:style-name="_40_TextBody">This section applies only to grid-independent wells, that is, wells whose trajectories are defined by the <text:a xlink:href="#__RefHeading___Toc268463_13666227011">WELTRAJ</text:a> keyword and whose connections are defined by the <text:a xlink:href="#__RefHeading___Toc97651_32617439171">COMPTRAJ</text:a> keyword. The preceding description applies unchanged to wells whose connections are defined by the <text:a xlink:href="#__RefHeading___Toc97651_3261743917">COMPDAT</text:a> and <text:a xlink:href="#__RefHeading___Toc316604_3519154785">COMPSEGS</text:a> keywords.</text:p>
+    <text:p text:style-name="_40_TextBody">For a grid-independent multi-segment well, use the keywords in the following order for that well: <text:a xlink:href="#__RefHeading___Toc268463_1366622701">WELSPECS</text:a>, <text:a xlink:href="#__RefHeading___Toc268463_13666227011">WELTRAJ</text:a>, <text:a xlink:href="#__RefHeading___Toc97661_3261743917">WELSEGS</text:a>, then <text:a xlink:href="#__RefHeading___Toc97651_32617439171">COMPTRAJ</text:a>. Define all required trajectory branches before <text:a xlink:href="#__RefHeading___Toc97661_3261743917">WELSEGS</text:a>. Supply both the top-segment record and explicit segment-definition records: a top-segment record alone is not sufficient. <text:a xlink:href="#__RefHeading___Toc97661_3261743917">WELSEGS</text:a> defines the segment numbers, branches, outlet connections, lengths and tubing properties. <text:a xlink:href="#__RefHeading___Toc268463_13666227011">WELTRAJ</text:a> supplies the coordinates and depths of the segment nodes, including the top node, by interpolation at their measured depths. <text:a xlink:href="#__RefHeading___Toc97651_32617439171">COMPTRAJ</text:a> creates reservoir connections and attaches them to the segments; <text:a xlink:href="#__RefHeading___Toc316604_3519154785">COMPSEGS</text:a> must not be used for the well.</text:p>
+    <table:table table:name="Table9101" table:style-name="Table9101">
+     <table:table-column table:style-name="Table9101.A"/>
+     <table:table-header-rows>
+      <table:table-row table:style-name="Table9101.1">
+       <table:table-cell table:style-name="Table9101.A1" office:value-type="string">
+        <text:p text:style-name="P19700">Note</text:p>
+        <text:p text:style-name="P19701">Earlier versions of OPM Flow accepted <text:a xlink:href="#__RefHeading___Toc97661_3261743917">WELSEGS</text:a> before <text:a xlink:href="#__RefHeading___Toc268463_13666227011">WELTRAJ</text:a> for a grid-independent multi-segment well, and generated one segment per perforated cell when <text:a xlink:href="#__RefHeading___Toc97661_3261743917">WELSEGS</text:a> contained only the top-segment record. This automatic segment generation is no longer supported, and such decks are now rejected.</text:p>
+        <text:p text:style-name="P19701">To migrate such a deck, move <text:a xlink:href="#__RefHeading___Toc268463_13666227011">WELTRAJ</text:a> before <text:a xlink:href="#__RefHeading___Toc97661_3261743917">WELSEGS</text:a>, add explicit segment-definition records to <text:a xlink:href="#__RefHeading___Toc97661_3261743917">WELSEGS</text:a>, and place <text:a xlink:href="#__RefHeading___Toc97651_32617439171">COMPTRAJ</text:a> after <text:a xlink:href="#__RefHeading___Toc97661_3261743917">WELSEGS</text:a>. Reordering the keywords alone is not sufficient. Specify the intended segment lengths, branches, outlet connections and tubing properties; node coordinates and depths are obtained from <text:a xlink:href="#__RefHeading___Toc268463_13666227011">WELTRAJ</text:a>.</text:p>
+       </table:table-cell>
+      </table:table-row>
+     </table:table-header-rows>
+    </table:table>
+    <text:p text:style-name="_40_TextBody"/>
+    <text:p text:style-name="_40_TextBody">In the first record, default TOPDEP, TOPX and TOPY with 1*. The depth and coordinates of the top node are obtained from <text:a xlink:href="#__RefHeading___Toc268463_13666227011">WELTRAJ</text:a> at TOPLEN on branch 1; explicit values are ignored with a warning. TOPLEN is the measured depth of the top node on branch 1 and must lie within that branch&apos;s <text:a xlink:href="#__RefHeading___Toc268463_13666227011">WELTRAJ</text:a> measured-depth range. Its default of zero does not select the first measured depth of the trajectory. TUBOPT still controls LENGTH, but depths and coordinates are obtained from <text:a xlink:href="#__RefHeading___Toc268463_13666227011">WELTRAJ</text:a> for both INC and ABS.</text:p>
+    <text:p text:style-name="_40_TextBody">In the segment records, every branch used in IBRANCH must already have a <text:a xlink:href="#__RefHeading___Toc268463_13666227011">WELTRAJ</text:a> trajectory, including branch 1 for the top segment. ABS lengths are measured depths in the same reference system as <text:a xlink:href="#__RefHeading___Toc268463_13666227011">WELTRAJ</text:a>; INC lengths are added to the outlet node&apos;s measured depth. Every resulting node measured depth must lie within the <text:a xlink:href="#__RefHeading___Toc268463_13666227011">WELTRAJ</text:a> range of its branch. Default <text:a xlink:href="#__RefHeading___Toc58139_3701168388">DEPTH</text:a>, XCORDS and YCORDS with 1*: each node&apos;s depth and coordinates are obtained from <text:a xlink:href="#__RefHeading___Toc268463_13666227011">WELTRAJ</text:a> at its measured depth, and explicit values are ignored with a warning. Coordinates and depths for intermediate nodes are interpolated along the trajectory, not along a straight line between segment nodes.</text:p>
+    <text:p text:style-name="_40_TextBody">Later <text:a xlink:href="#__RefHeading___Toc268463_13666227011">WELTRAJ</text:a> records for a well that already has segments are rejected. <text:a xlink:href="#__RefHeading___Toc97661_3261743917">WELSEGS</text:a> cannot be re-specified for the well once <text:a xlink:href="#__RefHeading___Toc97651_32617439171">COMPTRAJ</text:a> has created its connections.</text:p>
+    <text:p text:style-name="_40_TextBody">See also the <text:a xlink:href="#__RefHeading___Toc268463_13666227011">WELTRAJ</text:a> keyword to define well trajectories and the <text:a xlink:href="#__RefHeading___Toc97651_32617439171">COMPTRAJ</text:a> keyword to define connections and their segment attachments for grid-independent wells. The second example below shows a grid-independent multi-segment well.</text:p>
+    <text:h text:style-name="P18612" text:outline-level="4"><text:bookmark-start text:name="__RefHeading___Toc363737_1621328773"/><text:soft-page-break/>Examples<text:bookmark-end text:name="__RefHeading___Toc363737_1621328773"/></text:h>
     <text:p text:style-name="P11704">The following example defines one multi-segment oil production well (OP01) using the <text:a xlink:href="#__RefHeading___Toc268463_1366622701">WELSPECS</text:a>, <text:a xlink:href="#__RefHeading___Toc97661_3261743917">WELSEGS</text:a>, <text:a xlink:href="#__RefHeading___Toc97651_3261743917">COMPDAT</text:a> and <text:a xlink:href="#__RefHeading___Toc316604_3519154785">COMPSEGS</text:a> keywords, and one standard water injection well (WI01) using the <text:a xlink:href="#__RefHeading___Toc268463_1366622701">WELSPECS</text:a> and <text:a xlink:href="#__RefHeading___Toc97651_3261743917">COMPDAT</text:a> keywords.</text:p>
     <text:p text:style-name="P12904">--</text:p>
     <text:p text:style-name="P12904">-- <text:s text:c="6"/>WELL SPECIFICATION DATA <text:s text:c="53"/></text:p>
@@ -7391,6 +7439,26 @@ Updated with AFR/TSA Rev-D comments and new keywords.</dc:description><meta:init
       </draw:text-box>
      </draw:frame></text:p>
     <text:p text:style-name="_40_TextBody"/>
+    <text:p text:style-name="P11704">The following example defines a grid-independent multi-segment well, W1, using the <text:a xlink:href="#__RefHeading___Toc268463_1366622701">WELSPECS</text:a>, <text:a xlink:href="#__RefHeading___Toc268463_13666227011">WELTRAJ</text:a>, <text:a xlink:href="#__RefHeading___Toc97661_3261743917">WELSEGS</text:a> and <text:a xlink:href="#__RefHeading___Toc97651_32617439171">COMPTRAJ</text:a> keywords. The <text:a xlink:href="#__RefHeading___Toc43945_784232322">SCHEDULE</text:a> fragment uses metric units and assumes a grid covering the trajectory. The well has three explicitly defined segments on branch 1. <text:a xlink:href="#__RefHeading___Toc268463_13666227011">WELTRAJ</text:a> supplies their node depths and coordinates, so TOPDEP and <text:a xlink:href="#__RefHeading___Toc58139_3701168388">DEPTH</text:a> are defaulted. TOPLEN and the ABS lengths place the nodes at measured depths 2010, 2030 and 2050 m, giving depths of 2005, 2015 and 2025 m respectively. <text:a xlink:href="#__RefHeading___Toc97651_32617439171">COMPTRAJ</text:a> perforates the measured-depth interval from 2010 to 2060 m and attaches the resulting connections to these segments.</text:p>
+    <text:p text:style-name="P12904">WELSPECS</text:p>
+    <text:p text:style-name="P12904">&apos;W1&apos; &apos;G&apos; 1* 1* 1* OIL /</text:p>
+    <text:p text:style-name="P12904">/</text:p>
+    <text:p text:style-name="P12904">WELTRAJ</text:p>
+    <text:p text:style-name="P12904">-- WELL BRANCH X Y TVD MD</text:p>
+    <text:p text:style-name="P12904">&apos;W1&apos; 1 250 250 2000 2000 /</text:p>
+    <text:p text:style-name="P12904">&apos;W1&apos; 1 280 290 2030 2060 /</text:p>
+    <text:p text:style-name="P12904">/</text:p>
+    <text:p text:style-name="P12904">WELSEGS</text:p>
+    <text:p text:style-name="P12904">-- WELL TOPDEP TOPLEN WBORVOL TUBOPT PRESOPT</text:p>
+    <text:p text:style-name="P12904">&apos;W1&apos; 1* 2010 1* ABS &apos;HF-&apos; /</text:p>
+    <text:p text:style-name="P12904">-- ISEG1 ISEG2 IBRANCH ISEG3 LENGTH DEPTH DIAM ROUGH</text:p>
+    <text:p text:style-name="P12904">2 2 1 1 2030 1* 0.15 1.0E-5 /</text:p>
+    <text:p text:style-name="P12904">3 3 1 2 2050 1* 0.15 1.0E-5 /</text:p>
+    <text:p text:style-name="P12904">/</text:p>
+    <text:p text:style-name="P12904">COMPTRAJ</text:p>
+    <text:p text:style-name="P12904">-- WELL BRANCH TOP BOT REF ICOMP STATE SAT CF DIAM KH SKIN D</text:p>
+    <text:p text:style-name="P12904">&apos;W1&apos; 1 2010 2060 MD 1* OPEN 2* 0.15 1* 0 0 /</text:p>
+    <text:p text:style-name="P12904">/</text:p>
     
    </text:section>
   </office:text>
